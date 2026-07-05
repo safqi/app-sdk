@@ -1,0 +1,32 @@
+{
+    "name": "apps-sdk/apps-sdk",
+    "description": "SDK for building self-contained apps for the Safqi multi-tenant commerce platform: the stable base classes an external app compiles against, plus the authoring docs and AI skill.",
+    "type": "library",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "keywords": ["apps-sdk", "apps", "sdk", "plugin"],
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Safqi\\AppsSdk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Safqi\\AppsSdk\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
