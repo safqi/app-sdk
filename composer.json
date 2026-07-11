@@ -1,5 +1,5 @@
 {
-    "name": "apps-sdk/apps-sdk",
+    "name": "safqi/apps-sdk",
     "description": "SDK for building self-contained apps for the Safqi multi-tenant commerce platform: the stable base classes an external app compiles against, plus the authoring docs and AI skill.",
     "type": "library",
     "version": "1.0.0",
