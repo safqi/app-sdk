@@ -131,6 +131,22 @@ An app never says "render me here"; it **declares** a contribution and a surface
 `head.blade.php` receives `$settings`. A `head()` method returning non-null
 overrides the view; returning null falls back to the view.
 
+**Styling storefront UI — use the shared `.sf-*` classes.** Any visible markup your app
+emits (body HTML, a storefront route's Blade view, a UI-slot component) should style with the
+storefront component classes shipped by `@safqi/storefront-core` — `.sf-btn`
+(`--primary`/`--tonal`/…), `.sf-card`/`.sf-panel`, `.sf-chip`, `.sf-input`/`.sf-textarea`,
+`.sf-section*`, `.rich-text` — not your own CSS or Tailwind. They're plain, token-driven CSS the
+**active theme** defines, so your app automatically matches whatever theme the merchant runs —
+including themes that weren't in your demo — and a merchant restyle reaches your app for free.
+Full list: `storefront-core/docs/component-classes.md`.
+
+```blade
+{{-- resources/views/body.blade.php --}}
+<div class="sf-card sf-card--pad">
+  <button class="sf-btn sf-btn--primary">{{ $settings['cta'] ?? 'اطلب الآن' }}</button>
+</div>
+```
+
 ## 4. The hooks class (optional) — behavior only
 
 Most apps (head + settings) need **no PHP class**. Add one only for behavior.

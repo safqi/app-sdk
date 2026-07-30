@@ -39,6 +39,41 @@ abstract class App
     public function boot(Context $ctx): void {}
 
     /**
+     * Data for one storefront section this app contributes.
+     *
+     * An app declares its sections in `manifest.storefront.sections[]` and the
+     * merchant adds them from the theme builder like any other block. At render
+     * time the theme fetches `GET /api/apps/{slug}/sections/{key}` and this
+     * method answers with a NORMALISED payload the theme renders using its own
+     * components:
+     *
+     *     [
+     *       'title'  => 'وصفات مختارة',            // optional
+     *       'layout' => 'swipe'|'grid'|'list',      // optional; falls back to
+     *                                               // the manifest declaration
+     *       'items'  => [[
+     *         'image'    => 'https://…',            // optional
+     *         'title'    => 'V60',
+     *         'subtitle' => '١٥ غرام · ٢٥٠ مل',     // optional
+     *         'badge'    => 'جديد',                 // optional
+     *         'link'     => '/brew-guide?r=v60',    // optional
+     *       ]],
+     *     ]
+     *
+     * Returning data rather than markup is what lets ONE implementation render
+     * inside every theme, in-repo and marketplace alike, on-brand and with no
+     * JavaScript shipped by the app. Return [] to render nothing.
+     *
+     * @param  string  $key  the section key from the manifest
+     * @param  array<string, mixed>  $config  the merchant's config for this section instance
+     * @return array<string, mixed>
+     */
+    public function section(Context $ctx, string $key, array $config): array
+    {
+        return [];
+    }
+
+    /**
      * Event subscriptions: [EventClass::class => ListenerClass::class, ...].
      * Listeners only fire for tenants where this app is installed.
      *
